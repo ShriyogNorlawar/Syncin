@@ -233,6 +233,7 @@ export default function ReportsScreen() {
                         <div className="bar" style={{ height: h, background: d.cals > settings.calorieTarget * 1.1 ? 'var(--danger)' : 'var(--primary)', opacity: 0.8 }} />
                       </div>
                       <div className="bar-lbl">{DAYS_SHORT[dd.getDay() === 0 ? 6 : dd.getDay() - 1]}</div>
+                      <div style={{ fontSize: 9, color: 'var(--text3)', marginTop: 2 }}>{dd.getDate()}</div>
                     </div>
                   );
                 })}
@@ -253,6 +254,7 @@ export default function ReportsScreen() {
                       <div className="bar" style={{ height: Math.max(4, h), background: heatColor(d.score) }} />
                     </div>
                     <div className="bar-lbl">{DAYS_SHORT[dd.getDay() === 0 ? 6 : dd.getDay() - 1]}</div>
+                    <div style={{ fontSize: 9, color: 'var(--text3)', marginTop: 2 }}>{dd.getDate()}</div>
                   </div>
                 );
               })}
