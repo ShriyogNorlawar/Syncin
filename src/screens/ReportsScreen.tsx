@@ -34,6 +34,7 @@ function ScoreRing({ score }: { score: number }) {
 export default function ReportsScreen() {
   const [tab, setTab] = useState<'today' | 'week' | 'month'>('today');
   const [expandedCard, setExpandedCard] = useState<string | null>(null);
+  const [selectedDate, setSelectedDate] = useState<string | null>(null);
   const settings = getSettings();
 
   // Pre-compute scores for last 35 days
@@ -72,6 +73,70 @@ export default function ReportsScreen() {
   };
 
   const DAYS_SHORT = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
+
+  const DayReportModal = ({ date, onClose }: { date: string; onClose: () => void }) => {
+    const dayData = getDailyData(date);
+    const score = getDailyScore(date);
+    const cals = dayData.meals?.reduce((s, m) => s + m.calories, 0) ?? 0;
+    const dayName = new Date(date).toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric' });
+
+    return (
+      <div className="modal-overlay" onClick={onClose}>
+        <div className="modal-content" onClick={e => e.stopPropagation()}>
+          <div className="screen-header" style={{ marginBottom: 16 }}>
+            <div className="screen-title">{dayName}</div>
+            <button className="btn btn-ghost btn-sm" onClick={onClose}>✕</button>
+          </div>
+          <div className="card" style={{ textAlign: 'center', padding: '16px' }}>
+            <ScoreRing score={score} />
+            <div style={{ marginTop: 12, color: 'var(--text2)', fontSize: 13 }}>
+              {score >= 85 ? '🏆 Outstanding!' : score >= 70 ? '💪 Great!' : score >= 50 ? '👍 Keep going' : score > 0 ? '🎯 Room to grow' : '⚡ Get started'}
+            </div>
+          </div>
+          <div className="stat-grid">
+            {[
+              { label: 'Checklist', value: Object.values(dayData.checklist || {}).filter(Boolean).length, total: 14, unit: 'items', color: 'var(--primary)' },
+              { label: 'Calories', value: cals, total: settings.calorieTarget, unit: 'kcal', color: 'var(--accent)' },
+              { label: 'Water', value: Math.round(dayData.waterMl / 100) / 10, total: settings.waterTargetMl / 1000, unit: 'L', color: '#4fc3f7' },
+              { label: 'Steps', value: dayData.steps, total: settings.stepsTarget, unit: '', color: 'var(--warning)' },
+            ].map(s => (
+              <div key={s.label} className="stat-card">
+                <div className="stat-label">{s.label}</div>
+                <div className="stat-value" style={{ color: s.color }}>{s.value}<span className="stat-unit">{s.unit}</span></div>
+                <div className="progress-bar" style={{ marginTop: 6 }}>
+                  <div className="progress-fill" style={{ width: `${Math.min(100, (Number(s.value) / s.total) * 100)}%`, background: s.color }} />
+                </div>
+              </div>
+            ))}
+          </div>
+          <div className="card" style={{ marginTop: 12 }}>
+            <div className="card-title" style={{ marginBottom: 8 }}>Checklist</div>
+            <div style={{ marginBottom: 6 }}>
+              <div style={{ fontSize: 12, color: 'var(--success)', marginBottom: 4 }}>✓ Completed</div>
+              {CHECKLIST_ITEMS.filter(item => dayData.checklist?.[item.id]).map(item => (
+                <div key={item.id} style={{ fontSize: 12, color: 'var(--text2)', padding: '2px 0', paddingLeft: 8 }}>
+                  {item.emoji} {item.label}
+                </div>
+              ))}
+              {CHECKLIST_ITEMS.filter(item => dayData.checklist?.[item.id]).length === 0 && (
+                <div style={{ fontSize: 11, color: 'var(--text3)', paddingLeft: 8 }}>No items completed</div>
+              )}
+            </div>
+            {CHECKLIST_ITEMS.filter(item => !dayData.checklist?.[item.id]).length > 0 && (
+              <div>
+                <div style={{ fontSize: 12, color: 'var(--danger)', marginBottom: 4 }}>✗ Missed</div>
+                {CHECKLIST_ITEMS.filter(item => !dayData.checklist?.[item.id]).map(item => (
+                  <div key={item.id} style={{ fontSize: 12, color: 'var(--text3)', padding: '2px 0', paddingLeft: 8, textDecoration: 'line-through' }}>
+                    {item.emoji} {item.label}
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+    );
+  };
 
   return (
     <div className="screen">
@@ -183,7 +248,7 @@ export default function ReportsScreen() {
                 const dd = new Date(d.date);
                 const h = (d.score / 100) * 70;
                 return (
-                  <div key={d.date} className="bar-col">
+                  <div key={d.date} className="bar-col" onClick={() => setSelectedDate(d.date)} style={{ cursor: 'pointer' }}>
                     <div style={{ flex: 1, display: 'flex', alignItems: 'flex-end' }}>
                       <div className="bar" style={{ height: Math.max(4, h), background: heatColor(d.score) }} />
                     </div>
@@ -192,6 +257,7 @@ export default function ReportsScreen() {
                 );
               })}
             </div>
+            <div style={{ fontSize: 11, color: 'var(--text3)', marginTop: 8, textAlign: 'center' }}>Tap a day to view details</div>
           </div>
         </>
       )}
@@ -220,7 +286,8 @@ export default function ReportsScreen() {
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(7, 1fr)', gap: 4 }}>
               {dayData.map(d => (
                 <div key={d.date} title={`${d.date}: ${d.score}/100`}
-                  style={{ aspectRatio: '1', borderRadius: 4, background: heatColor(d.score), transition: 'background 0.3s' }} />
+                  onClick={() => setSelectedDate(d.date)}
+                  style={{ aspectRatio: '1', borderRadius: 4, background: heatColor(d.score), transition: 'background 0.3s', cursor: 'pointer' }} />
               ))}
             </div>
             <div style={{ display: 'flex', gap: 8, marginTop: 12, flexWrap: 'wrap' }}>
@@ -239,6 +306,8 @@ export default function ReportsScreen() {
           </div>
         </>
       )}
+
+      {selectedDate && <DayReportModal date={selectedDate} onClose={() => setSelectedDate(null)} />}
     </div>
   );
 }
