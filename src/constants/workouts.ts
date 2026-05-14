@@ -21,13 +21,16 @@ export interface WorkoutDay {
 
 export const WORKOUT_PLAN: WorkoutDay[] = [
   {
-    id: 'mon', name: 'Monday', shortName: 'Mon', focus: 'Chest + Triceps', emoji: '💪', totalCalories: 280,
+    id: 'mon', name: 'Monday', shortName: 'Mon', focus: 'Chest + Triceps', emoji: '💪', totalCalories: 303,
     exercises: [
       { id: 'mon_1', name: 'Incline Dumbbell Press', sets: 4, reps: '8-10', muscleGroup: 'Upper Chest', caloriesBurned: 50, restTime: 90, formTip: 'Arch your back slightly, retract shoulder blades' },
       { id: 'mon_2', name: 'Flat Bench Press', sets: 4, reps: '8-10', muscleGroup: 'Chest', caloriesBurned: 55, restTime: 90, formTip: 'Touch bar to lower chest, drive through heels' },
-      { id: 'mon_3', name: 'Cable Crossover', sets: 3, reps: '12-15', muscleGroup: 'Chest', caloriesBurned: 35, restTime: 60, formTip: 'Squeeze chest at bottom, slow negatives' },
-      { id: 'mon_4', name: 'Tricep Pushdown', sets: 3, reps: '12-15', muscleGroup: 'Triceps', caloriesBurned: 30, restTime: 60, formTip: 'Keep elbows fixed, full extension at bottom' },
-      { id: 'mon_5', name: 'Skull Crushers', sets: 3, reps: '10-12', muscleGroup: 'Triceps', caloriesBurned: 30, restTime: 60, formTip: 'Lower bar to forehead, keep elbows in' },
+      { id: 'mon_3', name: 'Incline Machine Press', sets: 3, reps: '10-12', muscleGroup: 'Upper Chest', caloriesBurned: 40, restTime: 90, formTip: 'Control the weight, full range of motion' },
+      { id: 'mon_4', name: 'Cable Fly', sets: 3, reps: '12-15', muscleGroup: 'Chest', caloriesBurned: 35, restTime: 60, formTip: 'Squeeze chest at bottom, slow negatives' },
+      { id: 'mon_5', name: 'Pushups', sets: 3, reps: '12-15', muscleGroup: 'Chest', caloriesBurned: 30, restTime: 60, formTip: 'Keep core tight, full range of motion' },
+      { id: 'mon_6', name: 'Rope Pushdown', sets: 3, reps: '12-15', muscleGroup: 'Triceps', caloriesBurned: 30, restTime: 60, formTip: 'Keep elbows fixed, full extension at bottom' },
+      { id: 'mon_7', name: 'Overhead Dumbbell Extension', sets: 3, reps: '10-12', muscleGroup: 'Triceps', caloriesBurned: 28, restTime: 60, formTip: 'Keep elbows close, lower behind head' },
+      { id: 'mon_8', name: 'Bench Dips', sets: 3, reps: '10-12', muscleGroup: 'Triceps/Chest', caloriesBurned: 35, restTime: 60, formTip: 'Lean forward slightly, dip until triceps stretched' },
     ]
   },
   {
