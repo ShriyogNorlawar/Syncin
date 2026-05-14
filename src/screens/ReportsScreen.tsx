@@ -1,5 +1,6 @@
 import React, { useState, useMemo } from 'react';
 import { getDailyData, getDailyScore, getSettings } from '../storage/storage';
+import { CHECKLIST_ITEMS } from '../constants/checklist';
 
 const dateStr = (daysAgo: number) => {
   const d = new Date();
@@ -32,6 +33,7 @@ function ScoreRing({ score }: { score: number }) {
 
 export default function ReportsScreen() {
   const [tab, setTab] = useState<'today' | 'week' | 'month'>('today');
+  const [expandedCard, setExpandedCard] = useState<string | null>(null);
   const settings = getSettings();
 
   // Pre-compute scores for last 35 days
@@ -100,13 +102,13 @@ export default function ReportsScreen() {
 
           <div className="stat-grid">
             {[
-              { label: 'Checklist', value: Object.values(todayData.checklist || {}).filter(Boolean).length, total: 14, unit: 'items', color: 'var(--primary)' },
-              { label: 'Calories', value: todayCals, total: settings.calorieTarget, unit: 'kcal', color: 'var(--accent)' },
-              { label: 'Water', value: Math.round(todayData.waterMl / 100) / 10, total: settings.waterTargetMl / 1000, unit: 'L', color: '#4fc3f7' },
-              { label: 'Steps', value: todayData.steps, total: settings.stepsTarget, unit: '', color: 'var(--warning)' },
+              { label: 'Checklist', value: Object.values(todayData.checklist || {}).filter(Boolean).length, total: 14, unit: 'items', color: 'var(--primary)', key: 'checklist' },
+              { label: 'Calories', value: todayCals, total: settings.calorieTarget, unit: 'kcal', color: 'var(--accent)', key: 'calories' },
+              { label: 'Water', value: Math.round(todayData.waterMl / 100) / 10, total: settings.waterTargetMl / 1000, unit: 'L', color: '#4fc3f7', key: 'water' },
+              { label: 'Steps', value: todayData.steps, total: settings.stepsTarget, unit: '', color: 'var(--warning)', key: 'steps' },
             ].map(s => (
-              <div key={s.label} className="stat-card">
-                <div className="stat-label">{s.label}</div>
+              <div key={s.key} className="stat-card" onClick={() => s.key === 'checklist' && setExpandedCard(expandedCard === 'checklist' ? null : 'checklist')} style={{ cursor: s.key === 'checklist' ? 'pointer' : 'default' }}>
+                <div className="stat-label">{s.label} {s.key === 'checklist' && (expandedCard === 'checklist' ? '▲' : '▼')}</div>
                 <div className="stat-value" style={{ color: s.color }}>{s.value}<span className="stat-unit">{s.unit}</span></div>
                 <div className="progress-bar" style={{ marginTop: 6 }}>
                   <div className="progress-fill" style={{ width: `${Math.min(100, (Number(s.value) / s.total) * 100)}%`, background: s.color }} />
@@ -114,6 +116,28 @@ export default function ReportsScreen() {
               </div>
             ))}
           </div>
+
+          {expandedCard === 'checklist' && (
+            <div className="card" style={{ marginTop: 12 }}>
+              <div className="card-title" style={{ marginBottom: 12 }}>Checklist Details</div>
+              <div style={{ marginBottom: 8 }}>
+                <div style={{ fontSize: 13, color: 'var(--success)', marginBottom: 6 }}>✓ Completed ({Object.values(todayData.checklist || {}).filter(Boolean).length})</div>
+                {CHECKLIST_ITEMS.filter(item => todayData.checklist?.[item.id]).map(item => (
+                  <div key={item.id} style={{ fontSize: 13, color: 'var(--text2)', padding: '4px 0', paddingLeft: 12 }}>
+                    {item.emoji} {item.label}
+                  </div>
+                ))}
+              </div>
+              <div>
+                <div style={{ fontSize: 13, color: 'var(--danger)', marginBottom: 6 }}>✗ Missed ({CHECKLIST_ITEMS.length - Object.values(todayData.checklist || {}).filter(Boolean).length})</div>
+                {CHECKLIST_ITEMS.filter(item => !todayData.checklist?.[item.id]).map(item => (
+                  <div key={item.id} style={{ fontSize: 13, color: 'var(--text3)', padding: '4px 0', paddingLeft: 12, textDecoration: 'line-through' }}>
+                    {item.emoji} {item.label}
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
         </>
       )}
 
