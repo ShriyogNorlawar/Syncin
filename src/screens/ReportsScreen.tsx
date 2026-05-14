@@ -43,7 +43,7 @@ export default function ReportsScreen() {
       const cals = data.meals?.reduce((s, m) => s + m.calories, 0) ?? 0;
       const checkedCount = Object.values(data.checklist || {}).filter(Boolean).length;
       const workoutDone = Object.values(data.workout || {}).filter(Boolean).length;
-      return { date, score, cals, checkedCount, workoutDone, waterMl: data.waterMl ?? 0 };
+      return { date, score, cals, checkedCount, workoutDone, waterMl: data.waterMl ?? 0, steps: data.steps ?? 0 };
     });
   }, []);
 

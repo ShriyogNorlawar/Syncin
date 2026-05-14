@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useCallback } from 'react';
-import { getDailyData, getSettings, setWater, updateChecklist, getStreak, getDailyScore } from '../storage/storage';
+import { getDailyData, getSettings, setWater, setSteps, updateChecklist, getStreak, getDailyScore } from '../storage/storage';
 import { CHECKLIST_ITEMS, getTodayQuote } from '../constants/checklist';
 import { getWeightLog } from '../storage/storage';
 
@@ -39,6 +39,11 @@ export default function DashboardScreen() {
 
   const handleWater = (ml: number) => {
     setWater(data.waterMl + ml);
+    reload();
+  };
+
+  const handleSteps = (steps: number) => {
+    setSteps(data.steps + steps);
     reload();
   };
 
@@ -142,6 +147,30 @@ export default function DashboardScreen() {
         {data.waterMl > 0 && (
           <button className="btn btn-ghost btn-sm" style={{ marginTop: 8 }} onClick={() => { setWater(Math.max(0, data.waterMl - 250)); reload(); }}>
             −250ml
+          </button>
+        )}
+      </div>
+
+      {/* Steps tracker */}
+      <div className="card">
+        <div className="row-between" style={{ marginBottom: 10 }}>
+          <div>
+            <div className="card-title" style={{ marginBottom: 2 }}>👟 Daily Steps</div>
+            <div style={{ fontSize: 22, fontWeight: 700, fontFamily: 'var(--font-display)' }}>
+              {data.steps.toLocaleString()}<span style={{ fontSize: 14, color: 'var(--text2)', fontWeight: 400 }}></span>
+              <span style={{ fontSize: 13, color: 'var(--text3)', marginLeft: 4 }}>/ {settings.stepsTarget.toLocaleString()}</span>
+            </div>
+          </div>
+          <RingProgress value={data.steps} max={settings.stepsTarget} color="var(--warning)" size={52} stroke={5} />
+        </div>
+        <div className="water-btns">
+          {[1000, 2000, 5000, 10000].map(steps => (
+            <button key={steps} className="water-btn" onClick={() => handleSteps(steps)}>+{steps.toLocaleString()}</button>
+          ))}
+        </div>
+        {data.steps > 0 && (
+          <button className="btn btn-ghost btn-sm" style={{ marginTop: 8 }} onClick={() => { setSteps(Math.max(0, data.steps - 1000)); reload(); }}>
+            −1000
           </button>
         )}
       </div>
