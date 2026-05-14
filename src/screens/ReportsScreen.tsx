@@ -32,9 +32,10 @@ function ScoreRing({ score }: { score: number }) {
 }
 
 export default function ReportsScreen() {
-  const [tab, setTab] = useState<'today' | 'week' | 'month'>('today');
+  const [tab, setTab] = useState<'today' | 'week' | 'month' | 'year'>('today');
   const [expandedCard, setExpandedCard] = useState<string | null>(null);
   const [selectedDate, setSelectedDate] = useState<string | null>(null);
+  const [selectedMonth, setSelectedMonth] = useState<{ year: number; month: number } | null>(null);
   const settings = getSettings();
 
   // Pre-compute scores for last 35 days
@@ -50,12 +51,29 @@ export default function ReportsScreen() {
     });
   }, []);
 
+  const getMonthData = (year: number, month: number) => {
+    const daysInMonth = new Date(year, month + 1, 0).getDate();
+    return Array.from({ length: daysInMonth }, (_, i) => {
+      const date = `${year}-${String(month + 1).padStart(2, '0')}-${String(i + 1).padStart(2, '0')}`;
+      const data = getDailyData(date);
+      const score = getDailyScore(date);
+      const cals = data.meals?.reduce((s, m) => s + m.calories, 0) ?? 0;
+      const checkedCount = Object.values(data.checklist || {}).filter(Boolean).length;
+      const workoutDone = Object.values(data.workout || {}).filter(Boolean).length;
+      return { date, score, cals, checkedCount, workoutDone, waterMl: data.waterMl ?? 0, steps: data.steps ?? 0 };
+    });
+  };
+
+  const currentMonth = new Date().getMonth();
+  const currentYear = new Date().getFullYear();
+  const last30 = dayData.slice(-30);
+  const currentMonthData = last30;
+
   const todayScore = dayData[dayData.length - 1].score;
   const todayData = getDailyData();
   const todayCals = todayData.meals?.reduce((s, m) => s + m.calories, 0) ?? 0;
 
   const last7 = dayData.slice(-7);
-  const last30 = dayData.slice(-30);
 
   const weekAvgScore = Math.round(last7.reduce((s, d) => s + d.score, 0) / 7);
   const monthAvgScore = Math.round(last30.reduce((s, d) => s + d.score, 0) / 30);
@@ -146,8 +164,8 @@ export default function ReportsScreen() {
       </div>
 
       <div className="pill-tabs">
-        {(['today', 'week', 'month'] as const).map(t => (
-          <button key={t} className={`pill-tab ${tab === t ? 'active' : ''}`} onClick={() => setTab(t)}>
+        {(['today', 'week', 'month', 'year'] as const).map(t => (
+          <button key={t} className={`pill-tab ${tab === t ? 'active' : ''}`} onClick={() => { setTab(t); setSelectedMonth(null); }}>
             {t.charAt(0).toUpperCase() + t.slice(1)}
           </button>
         ))}
@@ -277,16 +295,15 @@ export default function ReportsScreen() {
             </div>
           </div>
 
-          {/* 35-day heatmap */}
           <div className="card">
-            <div className="card-title">35-Day Heatmap</div>
+            <div className="card-title">{new Date(currentYear, currentMonth).toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}</div>
             <div style={{ display: 'flex', gap: 2, marginBottom: 8 }}>
               {DAYS_SHORT.map(d => (
                 <div key={d} style={{ flex: 1, fontSize: 9, color: 'var(--text3)', textAlign: 'center', textTransform: 'uppercase' }}>{d}</div>
               ))}
             </div>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(7, 1fr)', gap: 4 }}>
-              {dayData.map(d => (
+              {last30.map(d => (
                 <div key={d.date} title={`${d.date}: ${d.score}/100`}
                   onClick={() => setSelectedDate(d.date)}
                   style={{ aspectRatio: '1', borderRadius: 4, background: heatColor(d.score), transition: 'background 0.3s', cursor: 'pointer' }} />
@@ -306,6 +323,86 @@ export default function ReportsScreen() {
               ))}
             </div>
           </div>
+        </>
+      )}
+
+      {tab === 'year' && !selectedMonth && (
+        <>
+          <div className="stat-grid">
+            <div className="stat-card">
+              <div className="stat-label">This Year Avg</div>
+              <div className="stat-value" style={{ color: 'var(--primary)' }}>{Math.round(dayData.reduce((s, d) => s + d.score, 0) / dayData.length)}</div>
+            </div>
+            <div className="stat-card">
+              <div className="stat-label">Active Days</div>
+              <div className="stat-value">{dayData.filter(d => d.score >= 30).length}<span className="stat-unit">/365</span></div>
+            </div>
+          </div>
+
+          <div className="card">
+            <div className="card-title">Months</div>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 8 }}>
+              {[
+                { name: 'January', month: 0 }, { name: 'February', month: 1 }, { name: 'March', month: 2 }, { name: 'April', month: 3 },
+                { name: 'May', month: 4 }, { name: 'June', month: 5 }, { name: 'July', month: 6 }, { name: 'August', month: 7 },
+                { name: 'September', month: 8 }, { name: 'October', month: 9 }, { name: 'November', month: 10 }, { name: 'December', month: 11 },
+              ].map(m => {
+                const monthData = getMonthData(currentYear, m.month);
+                const avgScore = Math.round(monthData.reduce((s, d) => s + d.score, 0) / monthData.length) || 0;
+                return (
+                  <div key={m.name} className="stat-card" onClick={() => setSelectedMonth({ year: currentYear, month: m.month })} style={{ cursor: 'pointer', padding: 12 }}>
+                    <div className="stat-label" style={{ fontSize: 11 }}>{m.name.slice(0, 3)}</div>
+                    <div className="stat-value" style={{ fontSize: 18, color: heatColor(avgScore) }}>{avgScore}</div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </>
+      )}
+
+      {tab === 'year' && selectedMonth && (
+        <>
+          <div className="screen-header" style={{ marginBottom: 12 }}>
+            <button className="btn btn-ghost btn-sm" onClick={() => setSelectedMonth(null)}>← Back</button>
+            <div className="screen-title" style={{ marginLeft: 8 }}>
+              {new Date(selectedMonth.year, selectedMonth.month).toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}
+            </div>
+          </div>
+          {(() => {
+            const monthData = getMonthData(selectedMonth.year, selectedMonth.month);
+            const avgScore = Math.round(monthData.reduce((s, d) => s + d.score, 0) / monthData.length);
+            const activeDays = monthData.filter(d => d.score >= 30).length;
+            return (
+              <>
+                <div className="stat-grid">
+                  <div className="stat-card">
+                    <div className="stat-label">Avg Score</div>
+                    <div className="stat-value" style={{ color: 'var(--primary)' }}>{avgScore}</div>
+                  </div>
+                  <div className="stat-card">
+                    <div className="stat-label">Active Days</div>
+                    <div className="stat-value">{activeDays}<span className="stat-unit">/{monthData.length}</span></div>
+                  </div>
+                </div>
+                <div className="card">
+                  <div className="card-title">Daily Activity</div>
+                  <div style={{ display: 'flex', gap: 2, marginBottom: 8 }}>
+                    {DAYS_SHORT.map(d => (
+                      <div key={d} style={{ flex: 1, fontSize: 9, color: 'var(--text3)', textAlign: 'center', textTransform: 'uppercase' }}>{d}</div>
+                    ))}
+                  </div>
+                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(7, 1fr)', gap: 4 }}>
+                    {monthData.map(d => (
+                      <div key={d.date} title={`${d.date}: ${d.score}/100`}
+                        onClick={() => setSelectedDate(d.date)}
+                        style={{ aspectRatio: '1', borderRadius: 4, background: heatColor(d.score), transition: 'background 0.3s', cursor: 'pointer' }} />
+                    ))}
+                  </div>
+                </div>
+              </>
+            );
+          })()}
         </>
       )}
 
