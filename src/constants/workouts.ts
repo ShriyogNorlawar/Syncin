@@ -47,13 +47,18 @@ export const WORKOUT_PLAN: WorkoutDay[] = [
     ]
   },
   {
-    id: 'wed', name: 'Wednesday', shortName: 'Wed', focus: 'Legs + Glutes', emoji: '🦵', totalCalories: 380,
+    id: 'wed', name: 'Wednesday', shortName: 'Wed', focus: 'Legs + Core', emoji: '🦵', totalCalories: 440,
     exercises: [
-      { id: 'wed_1', name: 'Barbell Squat', sets: 4, reps: '8-10', muscleGroup: 'Quads/Glutes', caloriesBurned: 80, restTime: 120, formTip: 'Break parallel, chest up, knees out' },
-      { id: 'wed_2', name: 'Romanian Deadlift', sets: 4, reps: '10-12', muscleGroup: 'Hamstrings/Glutes', caloriesBurned: 70, restTime: 90, formTip: 'Hinge at hips, soft knee bend, bar close to legs' },
-      { id: 'wed_3', name: 'Leg Press', sets: 3, reps: '12-15', muscleGroup: 'Quads', caloriesBurned: 60, restTime: 90, formTip: 'Feet shoulder-width, full range of motion' },
+      { id: 'wed_1', name: 'Squats', sets: 4, reps: '8-10', muscleGroup: 'Quads/Glutes', caloriesBurned: 80, restTime: 120, formTip: 'Break parallel, chest up, knees out' },
+      { id: 'wed_2', name: 'Leg Press', sets: 4, reps: '10-12', muscleGroup: 'Quads', caloriesBurned: 60, restTime: 90, formTip: 'Feet shoulder-width, full range of motion' },
+      { id: 'wed_3', name: 'Romanian Deadlift', sets: 4, reps: '10-12', muscleGroup: 'Hamstrings/Glutes', caloriesBurned: 70, restTime: 90, formTip: 'Hinge at hips, soft knee bend, bar close to legs' },
       { id: 'wed_4', name: 'Walking Lunges', sets: 3, reps: '12 each', muscleGroup: 'Glutes/Quads', caloriesBurned: 50, restTime: 60, formTip: 'Knee almost touches floor, keep torso upright' },
-      { id: 'wed_5', name: 'Calf Raises', sets: 4, reps: '15-20', muscleGroup: 'Calves', caloriesBurned: 25, restTime: 45, formTip: 'Full stretch at bottom, peak contraction at top' },
+      { id: 'wed_5', name: 'Leg Curl', sets: 3, reps: '12-15', muscleGroup: 'Hamstrings', caloriesBurned: 35, restTime: 60, formTip: 'Full squeeze at top, slow negatives' },
+      { id: 'wed_6', name: 'Leg Extension', sets: 3, reps: '12-15', muscleGroup: 'Quads', caloriesBurned: 30, restTime: 60, formTip: 'Control the weight, squeeze at top' },
+      { id: 'wed_7', name: 'Standing Calf Raises', sets: 4, reps: '15-20', muscleGroup: 'Calves', caloriesBurned: 25, restTime: 45, formTip: 'Full stretch at bottom, peak contraction at top' },
+      { id: 'wed_8', name: 'Plank', sets: 3, reps: '45 sec', muscleGroup: 'Core', caloriesBurned: 20, restTime: 45, formTip: 'Neutral spine, squeeze glutes and abs' },
+      { id: 'wed_9', name: 'Hanging Knee Raises', sets: 3, reps: '12-15', muscleGroup: 'Abs', caloriesBurned: 30, restTime: 60, formTip: 'Lift knees to chest, control descent' },
+      { id: 'wed_10', name: 'Cable Crunch', sets: 3, reps: '15-20', muscleGroup: 'Abs', caloriesBurned: 25, restTime: 45, formTip: 'Round spine, crunch with abs not hips' },
     ]
   },
   {
