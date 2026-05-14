@@ -306,7 +306,9 @@ export default function ReportsScreen() {
               {last30.map(d => (
                 <div key={d.date} title={`${d.date}: ${d.score}/100`}
                   onClick={() => setSelectedDate(d.date)}
-                  style={{ aspectRatio: '1', borderRadius: 4, background: heatColor(d.score), transition: 'background 0.3s', cursor: 'pointer' }} />
+                  style={{ aspectRatio: '1', borderRadius: 4, background: heatColor(d.score), transition: 'background 0.3s', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 11, fontWeight: 600, color: d.score >= 70 ? 'white' : 'var(--text2)' }}>
+                  {new Date(d.date).getDate()}
+                </div>
               ))}
             </div>
             <div style={{ display: 'flex', gap: 8, marginTop: 12, flexWrap: 'wrap' }}>
@@ -396,7 +398,9 @@ export default function ReportsScreen() {
                     {monthData.map(d => (
                       <div key={d.date} title={`${d.date}: ${d.score}/100`}
                         onClick={() => setSelectedDate(d.date)}
-                        style={{ aspectRatio: '1', borderRadius: 4, background: heatColor(d.score), transition: 'background 0.3s', cursor: 'pointer' }} />
+                        style={{ aspectRatio: '1', borderRadius: 4, background: heatColor(d.score), transition: 'background 0.3s', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 11, fontWeight: 600, color: d.score >= 70 ? 'white' : 'var(--text2)' }}>
+                        {new Date(d.date).getDate()}
+                      </div>
                     ))}
                   </div>
                 </div>

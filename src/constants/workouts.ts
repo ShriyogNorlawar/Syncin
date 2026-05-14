@@ -34,13 +34,16 @@ export const WORKOUT_PLAN: WorkoutDay[] = [
     ]
   },
   {
-    id: 'tue', name: 'Tuesday', shortName: 'Tue', focus: 'Back + Biceps', emoji: '🏋️', totalCalories: 300,
+    id: 'tue', name: 'Tuesday', shortName: 'Tue', focus: 'Back + Biceps', emoji: '🏋️', totalCalories: 323,
     exercises: [
-      { id: 'tue_1', name: 'Pull-ups / Lat Pulldown', sets: 4, reps: '8-10', muscleGroup: 'Lats', caloriesBurned: 55, restTime: 90, formTip: 'Drive elbows down, imagine bending the bar' },
-      { id: 'tue_2', name: 'Barbell Bent-over Row', sets: 4, reps: '8-10', muscleGroup: 'Mid Back', caloriesBurned: 60, restTime: 90, formTip: 'Hinge at hips, pull bar to navel' },
+      { id: 'tue_1', name: 'Lat Pulldown', sets: 4, reps: '8-10', muscleGroup: 'Lats', caloriesBurned: 55, restTime: 90, formTip: 'Drive elbows down, imagine bending the bar' },
+      { id: 'tue_2', name: 'Barbell Row', sets: 4, reps: '8-10', muscleGroup: 'Mid Back', caloriesBurned: 60, restTime: 90, formTip: 'Hinge at hips, pull bar to navel' },
       { id: 'tue_3', name: 'Seated Cable Row', sets: 3, reps: '12-15', muscleGroup: 'Back Width', caloriesBurned: 40, restTime: 60, formTip: 'Chest up, retract shoulder blades fully' },
-      { id: 'tue_4', name: 'Barbell Curl', sets: 3, reps: '10-12', muscleGroup: 'Biceps', caloriesBurned: 30, restTime: 60, formTip: 'Minimize elbow swing, squeeze at top' },
-      { id: 'tue_5', name: 'Hammer Curl', sets: 3, reps: '12-15', muscleGroup: 'Biceps/Brachialis', caloriesBurned: 28, restTime: 60, formTip: 'Neutral grip, slow and controlled' },
+      { id: 'tue_4', name: 'One-arm Dumbbell Row', sets: 3, reps: '10-12', muscleGroup: 'Lats/Mid Back', caloriesBurned: 45, restTime: 60, formTip: 'Support with one hand, pull elbow back' },
+      { id: 'tue_5', name: 'Straight Arm Pulldown', sets: 3, reps: '12-15', muscleGroup: 'Lats', caloriesBurned: 35, restTime: 60, formTip: 'Keep arms straight, squeeze lats at bottom' },
+      { id: 'tue_6', name: 'Barbell Curl', sets: 3, reps: '10-12', muscleGroup: 'Biceps', caloriesBurned: 30, restTime: 60, formTip: 'Minimize elbow swing, squeeze at top' },
+      { id: 'tue_7', name: 'Incline Dumbbell Curl', sets: 3, reps: '10-12', muscleGroup: 'Biceps', caloriesBurned: 28, restTime: 60, formTip: 'Lean back on bench, curl with full range' },
+      { id: 'tue_8', name: 'Hammer Curl', sets: 3, reps: '12-15', muscleGroup: 'Biceps/Brachialis', caloriesBurned: 30, restTime: 60, formTip: 'Neutral grip, slow and controlled' },
     ]
   },
   {
